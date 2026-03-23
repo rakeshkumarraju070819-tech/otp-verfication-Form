@@ -1,0 +1,192 @@
+/* =============================================================
+   frontend/src/OTP.css
+   Styles for the OTP verification page
+============================================================= */
+
+/* ── Page wrapper ───────────────────────────────────────────── */
+.otp-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Reuse same background orbs + grid from Login.css */
+.bg-orb-1,
+.bg-orb-2 {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Card ────────────────────────────────────────────────────── */
+.otp-card {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 420px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  animation: fadeUp 0.4s ease both;
+}
+
+.otp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--grad);
+  border-radius: 24px 24px 0 0;
+  opacity: 0.6;
+}
+
+/* ── OTP digit row ───────────────────────────────────────────── */
+.otp-row {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.otp-row.shake {
+  animation: shake 0.45s ease;
+}
+
+/* Individual digit box */
+.otp-box {
+  flex: 1;
+  width: 50px;
+  height: 60px;
+  background: rgba(8, 12, 25, 0.85);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: "Courier New", Courier, monospace;
+  caret-color: var(--border-focus);
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.otp-box.filled {
+  border-color: rgba(139, 106, 245, 0.5);
+  color: #5b9cf6;
+}
+
+.otp-box.error-style {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+/* ── Timer ───────────────────────────────────────────────────── */
+.otp-timer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 12px 0 20px;
+  letter-spacing: 0.3px;
+}
+
+.otp-timer.expired {
+  color: var(--error);
+}
+
+.otp-timer strong {
+  color: #5b9cf6;
+}
+
+/* ── Footer link buttons ─────────────────────────────────────── */
+.otp-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.otp-footer-sep {
+  color: rgba(255, 255, 255, 0.15);
+  font-size: 16px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #5b9cf6;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  padding: 0;
+  transition: opacity 0.15s;
+}
+
+.link-btn:hover:not(:disabled) {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+.link-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Success screen ──────────────────────────────────────────── */
+.success-ring {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.08);
+  border: 2px solid rgba(52, 211, 153, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  margin: 0 auto 24px;
+  animation: popIn 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.success-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--success);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.success-sub {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.success-sub em {
+  color: #5b9cf6;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ── Reuse shared classes from Login.css ─────────────────────── */
+/* .brand, .brand-icon, .brand-name                               */
+/* .progress, .progress-bar, .active, .done                       */
+/* .card-title, .card-sub                                          */
+/* .field-label                                                    */
+/* .btn-primary, .btn-inner, .spinner                              */
+/* .alert, .alert-icon, .success, .error                          */
+/* All defined in Login.css but cascade globally via main.jsx     */
